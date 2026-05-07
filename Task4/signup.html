@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="./signup.css">
+</head>
+<body>
+    <div class="form-card">
+        <h1>Sign Up</h1>
+        <p>Fill in your details below.</p>
+
+        <div class="form-message" id="formMessage"></div>
+        <form id="signupForm" action="">
+            <div class="form-group">
+                <label for="name">Enter Name</label>
+                <input id="name" type="text" placeholder="Enter your name">
+                <small class="error-text" id="nameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Enter Email</label>
+                <input id="email" type="email" placeholder="Enter your email">
+                <small class="error-text" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Enter Mobile No</label>
+                <input id="mobile" type="tel" placeholder="Enter your mobile number">
+                <small class="error-text" id="mobileError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Enter Address</label>
+                <textarea id="address" placeholder="Enter your address"></textarea>
+                <small class="error-text" id="addressError"></small>
+            </div>
+
+            <button class="submit" type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const signupForm = document.getElementById("signupForm");
+        const formMessage = document.getElementById("formMessage");
+        const name  = document.getElementById("name");
+        const email = document.getElementById("email");
+        const mobile = document.getElementById("mobile");
+        const address = document.getElementById("address");
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const mobileError = document.getElementById("mobileError");
+        const addressError = document.getElementById("addressError");
+
+        function clearMessages() {
+            formMessage.innerText = "";
+            formMessage.className = "form-message";
+            nameError.innerText = "";
+            emailError.innerText = "";
+            mobileError.innerText = "";
+            addressError.innerText = "";
+        }
+
+        signupForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            clearMessages();
+
+            let isValid = true;
+
+            if (name.value.trim() === "") {
+                nameError.innerText = "Name is required";
+                isValid = false;
+            }
+
+            if (email.value.trim() === "") {
+                emailError.innerText = "Email is required";
+                isValid = false;
+            } else if (!email.value.includes("@")) {
+                emailError.innerText = "Enter a valid email";
+                isValid = false;
+            }
+
+            if (mobile.value.trim() === "") {
+                mobileError.innerText = "Mobile number is required";
+                isValid = false;
+            } else if (mobile.value.trim().length < 10) {
+                mobileError.innerText = "Mobile number must be 10 digits";
+                isValid = false;
+            }
+
+            if (address.value.trim() === "") {
+                addressError.innerText = "Address is required";
+                isValid = false;
+            }
+
+            if (isValid) {
+                formMessage.innerText = "Form submitted successfully";
+                formMessage.classList.add("success-message");
+                signupForm.reset();
+            }
+        });
+
+    </script>
+</body>
+</html>
